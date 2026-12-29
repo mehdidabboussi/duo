@@ -12,14 +12,14 @@ export async function creeSynchro(magasin,config,emulateur){
    }).finally(()=>{if(encours.get(k)===t)encours.delete(k);maj()})}maj()}
  const refuse=()=>{etat.statut='refuse';dit()};
  const recu=d=>{const x=d.data();if(typeof x.k==='string'&&typeof x.t==='number')magasin.recoit(x.k,x.v??null,x.t);const s=x.s?.toMillis?.();if(s)magasin.vu=s};
- const demarre=u=>{arret.forEach(f=>f());arret=[];pret=false;encours=new Map();etat.partage=[];
+ const demarre=u=>{etat.lu=false;arret.forEach(f=>f());arret=[];pret=false;encours=new Map();etat.partage=[];
   if(!u){etat.utilisateur=null;etat.statut='deconnecte';magasin.ouvre('local');dit();return}
   etat.utilisateur={uid:u.uid,nom:u.displayName||'',email:u.email||''};etat.statut=u.emailVerified?'envoi':'averifier';magasin.ouvre(u.uid);dit();
   // Adresse à confirmer : tout reste sur l'appareil en attendant.
   if(!u.emailVerified)return;
   // On ne relit que ce qui a changé depuis la dernière fois, avec une minute de marge.
   const q=F.query(F.collection(db,'users',u.uid,'d'),F.where('s','>',F.Timestamp.fromMillis(Math.max(0,magasin.vu-60000))));
-  arret.push(F.onSnapshot(q,{includeMetadataChanges:true},s=>{s.docChanges().forEach(c=>{if(c.type!=='removed'&&!c.doc.metadata.hasPendingWrites)recu(c.doc)});if(!s.metadata.fromCache&&!pret){pret=true;envoie()}maj()},refuse));
+  arret.push(F.onSnapshot(q,{includeMetadataChanges:true},s=>{s.docChanges().forEach(c=>{if(c.type!=='removed'&&!c.doc.metadata.hasPendingWrites)recu(c.doc)});if(!s.metadata.fromCache&&!pret){pret=true;etat.lu=true;envoie();dit()}maj()},refuse));
   arret.push(F.onSnapshot(F.collection(db,'partage'),s=>{etat.partage=s.docs.filter(d=>d.id!==u.uid).map(d=>d.data());dit()},()=>{}))};
  F.onAuthStateChanged(auth,demarre);
  async function verifie(){const u=auth.currentUser;if(!u||etat.statut!=='averifier')return true;await u.reload();if(!auth.currentUser?.emailVerified)return false;await auth.currentUser.getIdToken(true);demarre(auth.currentUser);return true}
