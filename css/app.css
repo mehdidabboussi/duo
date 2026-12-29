@@ -22,7 +22,7 @@ nav.bas button{min-height:60px;display:grid;place-items:center;align-content:cen
 .jours [aria-selected=true]{background:var(--sol);color:var(--encre)}.jours i{width:9px;height:9px;border-radius:50%;background:#4FC384;flex:none}.jours i.part{background:none;box-shadow:inset 0 0 0 2px #4FC384}
 /* La barre */
 .barre{display:block;width:100%;height:92px;margin:2px 0 4px}.barre .disque{transform-box:fill-box;transition:none}.barre .neuf{animation:charge .45s cubic-bezier(.2,.8,.3,1.15)}@keyframes charge{from{transform:translateX(90px);opacity:0}}
-.compte{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.compte .num{font-size:1.3rem;white-space:nowrap}.compte small{text-align:right}
+.compte{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.compte .num{flex:none;font-size:1.3rem;white-space:nowrap}.compte small{text-align:right}
 .chauffe{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 0 16px;border-top:1px solid var(--trait)}.chauffe svg{width:24px;height:24px;stroke:var(--rouge);fill:none;stroke-width:2;stroke-linejoin:round}
 /* Exercices */
 .exos{display:grid;gap:8px;list-style:none;margin:0;padding:0}.duo{display:grid;gap:2px;position:relative;padding-left:14px}.duo::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:7px;border:3px solid var(--metal);border-right:0;border-radius:7px 0 0 7px}
