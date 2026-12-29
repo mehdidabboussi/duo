@@ -16,3 +16,5 @@
 - Accès limité par les règles Firestore à une liste d'adresses, gardée dans Firebase et jamais dans ce dépôt.
 
 **Identité.** Le métal, le caoutchouc et les couleurs des disques olympiques. Élément signature : la barre qui se charge d'un disque par série. Archivo, une seule famille, étroite pour les nombres et large pour les titres.
+
+**Course (programme 24 semaines).** Plan par paliers dans `data/programmes.js`, règles dans `js/course.js`, écrans dans `js/vue-course.js`. Une sortie = une clé `r/AAAA-MM-JJ`. Le palier est recalculé à partir des sorties notées, il n'est jamais enregistré. Tapis et dehors restent deux séries séparées dans les graphiques.

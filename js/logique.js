@@ -50,5 +50,5 @@ export function decision(p,logs,w,b,poids){const n=seancesFaites(p,logs,w).lengt
  if([b.energie,b.courbatures,b.douleur].some(x=>x==null))return{ton:'calme',txt:'Complète ton bilan'};
  const monte=p.id==='force24'?(legere(p,w+1)&&w<23):w===4;return{ton:'hausse',txt:monte?(p.id==='force24'?'OK : augmente le volume au prochain bloc':'OK : passe au bloc suivant'):'Continue le plan'}}
 export function objectifPas(base,w){if(w===1)return null;if(!(base>0))return null;return Math.max(base,Math.min(8000,Math.round(base/500)*500+1000*Math.floor(w/2)))}
-export function objectifCardio(p,w){if(p.cardio){const c=p.cardio.find(x=>w>=x.de&&w<=x.a);return legere(p,w)?30:c.jours.length*c.min}return legere(p,w)?30:p.seances.reduce((a,s)=>a+s.cardio.blocs[bloc(p,w)][0],0)}
+export function objectifCardio(p,w){return legere(p,w)?30:p.seances.reduce((a,s)=>a+s.cardio.blocs[bloc(p,w)][0],0)}
 export function repos(s,e){const i=s.ex.indexOf(e),a=e.lab.endsWith('a'),b=e.lab.endsWith('b');if(a)return{sec:0,puis:s.ex[i+1].lab};if(b)return{sec:Math.max(e.rest,s.ex[i-1].rest),puis:null};return{sec:e.rest,puis:null}}

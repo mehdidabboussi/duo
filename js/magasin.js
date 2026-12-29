@@ -26,7 +26,7 @@ export function creeMagasin(stock,maintenant=Date.now){
    if(avant&&c!=='local'){for(const[k,x]of Object.entries(avant.items)){const a=etat.items[k];if(!a||a.t<x.t){etat.items[k]=x;etat.dirty[k]=1;n++}}ecrit();if(!pleine)stock.removeItem(cleStockage('local'))}signale(null,'compte');return n},
   relit(){etat=charge(compte);signale(null,'onglet')},
   exporte:()=>({app:'duo',format:1,items:Object.fromEntries(Object.entries(etat.items).filter(([,x])=>x.v!=null).map(([k,x])=>[k,x.v]))}),
-  importe(o){if(o?.app!=='duo'||o.format!==1||typeof o.items!=='object')throw Error('format');let n=0;for(const[k,v]of Object.entries(o.items)){if(!/^(reglages|(s|c)\/\d+\/[\wÀ-ÿ ]+|p\/\d{4}-\d\d-\d\d|b\/\d+|m\/\d+|e\/\d+)$/.test(k)||v==null||typeof v!=='object'&&typeof v!=='number')continue;this.ecrit(k,v);n++}return n},
+  importe(o){if(o?.app!=='duo'||o.format!==1||typeof o.items!=='object')throw Error('format');let n=0;for(const[k,v]of Object.entries(o.items)){if(!/^(reglages|(s|c)\/\d+\/[\wÀ-ÿ ]+|p\/\d{4}-\d\d-\d\d|b\/\d+|m\/\d+|e\/\d+|r\/\d{4}-\d\d-\d\d(-\d+)?)$/.test(k)||v==null||typeof v!=='object'&&typeof v!=='number')continue;this.ecrit(k,v);n++}return n},
   vide(){for(const k in etat.items)if(etat.items[k].v!=null){etat.items[k]={v:null,t:Math.max(maintenant(),etat.items[k].t+1)};etat.dirty[k]=1}ecrit();signale(null,'ici')},
   ecoute(f){ecoute.add(f);return()=>ecoute.delete(f)},
   cleStockage:()=>cleStockage(compte)}}
