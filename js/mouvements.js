@@ -37,9 +37,10 @@ function corps(o,milieu){ // vue de côté, regard vers la droite
  const B=o.bras===false?null:bras(o.sh,o.main,false,mus,al,o.coude);return{J,B}}
 function face(o){ // vue de face
  const m=o.mus||[],al=.55+.45*(o.act??1),x=o.cx,s=o.shY,h=o.hipY;
- for(const d of[-1,1]){const hp=[x+d*17,h],k=o.assis?[x+d*46,h+30]:[x+d*22,h+96],a=o.assis?[x+d*46,424]:[x+d*24,h+190];line([hp,k],31,C.bas);line([k,a],23,C.bas);line([add(a,[0,6]),add(a,[d*5,12])],20,C.chaussure);line([[a[0]-12,a[1]+20],[a[0]+13+d*2,a[1]+20]],3,C.encre)}
+ for(const d of[-1,1]){const ec=o.ecart??46,hp=[x+d*17,h],k=o.assis?[x+d*ec,h+30]:[x+d*22,h+96],a=o.assis?[x+d*ec,424]:[x+d*24,h+190];line([hp,k],31,C.bas);line([k,a],23,C.bas);line([add(a,[0,6]),add(a,[d*5,12])],20,C.chaussure);line([[a[0]-12,a[1]+20],[a[0]+13+d*2,a[1]+20]],3,C.encre)}
  line([[x,s+14],[x,h-28]],62,C.haut);line([[x-38,s+6],[x+38,s+6]],24,C.haut);line([[x-14,h+2],[x+14,h+2]],34,C.bas);
  if(m.includes('gai')){g.globalAlpha=al;line([[x,s+68],[x,h-14]],30,C.muscle);g.globalAlpha=1}
+ if(m.includes('fes')){g.globalAlpha=al;for(const d of[-1,1])disc([x+d*31,h-4],14,C.muscle);g.globalAlpha=1}
  line([[x,s-2],[x,s-20]],17,C.peau);disc([x,s-44],C.homme?23:25,C.cheveux);if(!o.dos){disc([x,s-40],20,C.peau);g.beginPath();g.arc(x,s-44,21,Math.PI*1.02,-.06);g.lineWidth=10;g.strokeStyle=C.cheveux;g.stroke()}if(m.includes('pec')){g.globalAlpha=al;line([[x-24,s+30],[x+24,s+30]],22,C.muscle);g.globalAlpha=1}
  for(const d of[-1,1]){const S=[x+d*46,s+6],M=d<0&&o.mainG?o.mainG:o.main,H=[x+d*M[0],M[1]],[e,q]=o.elb?[[x+d*o.elb[0],o.elb[1]],H]:ik(S,H,L.ua,L.fa,(o.coude??1)*d);line([S,add(S,sub(e,S),.45)],22,C.haut);line([add(S,sub(e,S),.4),e],18,C.peau);line([e,q],15,C.peau);disc(q,9*(o.gros||1),C.peau);if(m.includes('epa')&&!(o.unSeul&&d<0)){g.globalAlpha=al;disc(S,14,C.muscle);g.globalAlpha=1}if(o.tient&&!(o.unSeul&&d<0))o.tient(q,d,e)}}
 const sol=()=>{box(0,447,640,33,C.sol,0)};
@@ -200,6 +201,18 @@ const HOMME=N.map(([,,e])=>e),CH={...C};
 const FID=['pre','hip','row1','dvm','mol','pla','rdl','kic','dep','tir','lat','pal','stp','lcu','dih','row2','bic','tri'];
 const HID=['dch','tra','pec','oa1','row1','lat1','tri1','pre','lcu','lex','mol1','abd1','dvm','lat2','dep','dih','row2','tir','lat3','oa2','bic1','rdl','bul','hip','mol2','lat4','bic2','tri2','abd2'];
 const MOUV={f:Object.fromEntries(FID.map((k,i)=>[k,FEMME[i]])),h:Object.fromEntries(HID.map((k,i)=>[k,HOMME[i]]))};
+const AB=p=>lerp(26,84,p),AM=p=>{const t=lerp(2,40,p)*R,hip=[250,326],sh=add(hip,[Math.sin(t),-Math.cos(t)],lerp(119,102,p)),k=lerp(3,36,p),c=add(add(hip,sub(sh,hip),.55),(w=>[w[1],-w[0]])(nor(sub(sh,hip))),k),u=nor(sub(sh,c)),f=[-u[1],u[0]];return{hip,sh,k,h:add(add(sh,u,14),f,46)}};
+// Machines ajoutées au programme « Forme » : simples, assises, un exercice à la fois
+Object.assign(MOUV.f,{lcs:MOUV.f.lcu,dvs:MOUV.f.dvm,lam:MOUV.h.lat3,bip:MOUV.h.bic2,
+ abm:{nom:'Machine à abduction',mus:'Fessiers, côté des hanches',machine:'Un siège avec un coussin à l\'extérieur de chaque genou. Vue de face.',ph:['Dos calé, genoux rapprochés','Écarte les genoux, souffle','Tiens 1 seconde','Reviens lentement, inspire'],tr:p=>[320+AB(p)+30,346],
+  f(p){const e=AB(p);box(276,126,88,200,C.pad,14);beam([320,440],[320,350],12);beam([240,440],[400,440],9);box(258,324,124,24,C.pad,8);for(const d of[-1,1])line([[320+d*20,404],[320+d*(e+34),404],[320+d*(e+34),350]],8,C.metalF);
+   face({cx:320,shY:168,hipY:306,assis:1,ecart:e,main:[66,300],mus:['fes'],act:p});for(const d of[-1,1]){box(320+d*(e+26)-9,316,18,56,C.tenu,8);poignee([320+d*66,306],90,12)}}},
+ dpm:{nom:'Développé épaules à la machine',mus:'Épaules, triceps',machine:'Un siège avec dossier et deux poignées à hauteur des épaules. Vue de face.',ph:['Dos collé, poignées aux épaules','Pousse vers le haut, souffle','Bras presque tendus','Redescends en 2 à 3 secondes, inspire'],tr:p=>[320+lerp(94,70,p)+22,lerp(160,72,p)],
+  f(p){const m=[lerp(94,70,p),lerp(160,72,p)];box(276,150,88,190,C.pad,14);beam([320,440],[320,350],12);beam([210,440],[430,440],9);for(const d of[-1,1]){beam([320+d*140,440],[320+d*140,250],10);line([[320+d*140,250],[320+d*(m[0]+34),m[1]],[320+d*m[0],m[1]]],8,C.metalF);disc([320+d*140,250],9,C.metalF)}box(262,336,116,24,C.pad,8);
+   face({cx:320,shY:182,hipY:318,assis:1,main:m,mus:['epa'],act:p,tient:q=>poignee(q,0,16)})}},
+ crm:{nom:'Machine à abdominaux',mus:'Abdos',machine:'Un siège avec dossier et deux poignées à hauteur des épaules.',ph:['Dos calé, mains sur les poignées','Enroule le buste, souffle','Côtes vers le bassin','Reviens lentement, inspire'],tr:p=>add(AM(p).h,[16,0]),
+  f(p){const o=AM(p),st=pile(100,436,p);beam([70,440],[380,440],9);beam([252,440],[252,370],12);padl([222,364],[306,364],20);beam([190,440],[190,190],11);cable(st,[100,244],[190,244]);poulie([190,244]);padl([208,330],[208,214],17);line([[190,214],[o.h[0]-6,o.h[1]-34],o.h],8,C.metalF);
+   corps({hip:o.hip,sh:o.sh,pied:[350,424],main:o.h,mus:['gai'],act:p,rond:o.k,nuque:lerp(2,14,p),dec:[7,-3]});poignee(o.h,80,15)}}});
 export const DUREE=6;
 export const mouvement=(figure,id)=>MOUV[figure][id];
 // Dessine l'instant t (0 à 6 s) dans un cadre 640 x 480 et renvoie la phase en cours (0 à 3)
