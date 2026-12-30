@@ -31,9 +31,11 @@ export function propose(p,logs,e,w){const d=derniere(p,logs,e,w);if(!d)return nu
 export function echauffement(p,logs,s,w){const c=p.chauffe[s.id];if(c.fixe)return c.fixe+'.';const e=s.ex.find(x=>x.id===c.ex);let k=null;for(let x=w;x>1&&k==null;){x=prec(p,x);const l=logs[cle(x,e.id)];if(l&&l.kg>0)k=l.kg}k??=c.base;
  if(k==null)return c.avant+c.vague+c.apres+'.';return c.avant+c.series.map(([a,n])=>`${fr(Math.max(c.pas===1?1:0,Math.round(k*a/c.pas)*c.pas))}${c.unite||' kg'} × ${n}`).join(', ')+c.apres+'.'}
 export function force(e,l,poids){if(!rempli(l)||(!e.pdc&&l.kg===0)||e.temps)return null;return Math.round(((e.pdc?poids:0)+l.kg)*(1+Math.max(...reps(l))/30)*10)/10}
+// Le programme tel qu'il était la semaine w : une séance modifiée garde ses anciens exercices pour les semaines déjà faites.
+export function auProgramme(p,w){p=p.base||p;if(!p.seances.some(s=>s.avant&&w<=s.avant.jusqua))return p;return{...p,base:p,seances:p.seances.map(s=>s.avant&&w<=s.avant.jusqua?{...s,ex:s.avant.ex}:s)}}
 export const tous=p=>p.seances.flatMap(s=>s.ex);
-export function volume(p,logs,w){const v=Object.fromEntries(p.muscles.map(m=>[m,{fait:0,prevu:0}]));for(const e of tous(p)){v[e.muscle].prevu+=nbSeries(p,e,w);v[e.muscle].fait+=reps(logs[cle(w,e.id)]).length}return v}
-export const seancesFaites=(p,logs,w)=>p.seances.filter(s=>s.ex.some(e=>reps(logs[cle(w,e.id)]).length)).map(s=>s.id);
+export function volume(p,logs,w){p=auProgramme(p,w);const v=Object.fromEntries(p.muscles.map(m=>[m,{fait:0,prevu:0}]));for(const e of tous(p)){v[e.muscle].prevu+=nbSeries(p,e,w);v[e.muscle].fait+=reps(logs[cle(w,e.id)]).length}return v}
+export const seancesFaites=(p,logs,w)=>auProgramme(p,w).seances.filter(s=>s.ex.some(e=>reps(logs[cle(w,e.id)]).length)).map(s=>s.id);
 export function reperesEnBaisse(p,logs,w,poids){if(w===1||legere(p,w))return 0;const v=prec(p,w);return p.cles.filter(id=>{const e=tous(p).find(x=>x.id===id),a=force(e,logs[cle(w,id)],poids),b=force(e,logs[cle(v,id)],poids);return a!=null&&b!=null&&a<.98*b}).length}
 // Dates : calcul en jours locaux, jamais en UTC
 export const jour=(d,n=0)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
