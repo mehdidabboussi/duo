@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="barre">#22282C</color><color name="bas">#FDFEFE</color><color name="fond">#E7EAE9</color>
+  <style name="Duo" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item>
+    <item name="android:statusBarColor">@color/barre</item><item name="android:windowLightStatusBar">false</item>
+    <item name="android:navigationBarColor">@color/bas</item><item name="android:windowLightNavigationBar">@bool/clair</item>
+    <item name="android:windowBackground">@color/fond</item><item name="android:forceDarkAllowed">false</item>
+  </style>
+  <bool name="clair">true</bool><color name="barre_icone">#22282C</color>
+</resources>

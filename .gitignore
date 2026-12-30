@@ -3,3 +3,5 @@ node_modules/
 duo-import*
 duo-sauvegarde*
 prive/
+*.keystore
+*.idsig
