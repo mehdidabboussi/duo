@@ -217,7 +217,7 @@ Object.assign(MOUV.f,{lcs:MOUV.f.lcu,dvs:MOUV.f.dvm,lam:MOUV.h.lat3,bip:MOUV.h.b
 Object.assign(MOUV.h,{mol3:{zoom:.93,nom:'Mollets debout, une jambe',mus:'Mollets',machine:'Une marche ou un step stable, un haltère, et un appui pour l\'équilibre.',ph:['Talon bas, étire 1 à 2 secondes','Monte sur l\'avant du pied, souffle','Le plus haut possible','Redescends lentement, inspire'],tr:p=>add(CA(p).a,[-34,0]),
  f(p){const{a,phi}=CA(p),hip=add(a,[0,-197.2]),sh=add(hip,[3,-119]);box(304,424,120,16,C.metalF,4);beam([428,440],[428,206],10);beam([400,440],[456,440],9);beam([366,210],[440,210],9);
   corps({hip,sh,pied:a,ang:phi,pied2:add(hip,[-66,132]),ang2:62,main:add(sh,[-4,124]),main2:[372,204],mus:['mol'],act:p,coude:1,dec:[7,-2]});halt(add(sh,[-4,130]))}}});
-MOUV.h.abd1=MOUV.f.crm;
+MOUV.h.abd1=MOUV.f.crm;MOUV.f.mop=MOUV.h.mol2;
 export const DUREE=6;
 export const mouvement=(figure,id)=>MOUV[figure][id];
 // Dessine l'instant t (0 à 6 s) dans un cadre 640 x 480 et renvoie la phase en cours (0 à 3)
