@@ -221,7 +221,7 @@ MOUV.h.abd1=MOUV.f.crm;MOUV.f.mop=MOUV.h.mol2;
 export const DUREE=6;
 export const mouvement=(figure,id)=>MOUV[figure][id];
 // Dessine l'instant t (0 à 6 s) dans un cadre 640 x 480 et renvoie la phase en cours (0 à 3)
-export function dessine(ctx,figure,id,t,fond){g=ctx;Object.assign(C,figure==='h'?CH:{homme:0,...CF});if(fond){C.bg=fond.bg;C.sol=fond.sol}const e=MOUV[figure][id],[p,ph]=temps(e,t);
+export function dessine(ctx,figure,id,t,fond){g=ctx;Object.assign(C,figure==='h'?CH:{homme:0,...CF});if(fond)Object.assign(C,fond);const e=MOUV[figure][id],[p,ph]=temps(e,t);
  g.save();g.fillStyle=C.bg;g.fillRect(0,0,640,480);g.beginPath();g.rect(0,0,640,480);g.clip();sol();if(e.zoom){g.translate(320,440);g.scale(e.zoom,e.zoom);g.translate(-320,-440)}e.f(p);
  if(e.tr){const N=24,pts=[];for(let i=0;i<=N;i++)pts.push(e.tr(i/N));g.globalAlpha=.5;line(pts,4,C.tenu,[2,10]);g.globalAlpha=1;const dir=ph<=1?1:-1,b=dir>0?pts[N]:pts[0],a=dir>0?pts[N-3]:pts[3],v=nor(sub(b,a)),n=[-v[1],v[0]],q=add(b,v,10);g.beginPath();g.moveTo(...add(q,v,9));g.lineTo(...add(add(q,v,-9),n,10));g.lineTo(...add(add(q,v,-9),n,-10));g.closePath();g.fillStyle=C.tenu;g.fill()}
  if(e.tenir)txt('Tiens 20 à 40 secondes',320,60,26,C.encre);g.restore();return ph}

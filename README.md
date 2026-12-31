@@ -6,6 +6,7 @@ Ce dépôt ne contient aucune donnée personnelle. Les saisies restent sur l'app
 
 ## Commandes
 - Tester les règles d'entraînement et le stockage : `npm test`
+- Tester les écrans dans un vrai navigateur (Playwright) : `python3 -m http.server 8124`, puis `node tests/e2e/plein-ecran.mjs`
 - Avant chaque publication : `node tools/version.mjs` (met à jour le cache hors ligne)
 - Essayer : `python3 -m http.server`, puis http://localhost:8000
 
